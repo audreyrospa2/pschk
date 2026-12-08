@@ -2,7 +2,7 @@
 # GitHub Action rebuilds and uploads the site over FTP automatically.
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO   # <-- change this
+  repo: audreyrospa2/pschk
   branch: main
 
 media_folder: public/uploads
