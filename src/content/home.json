@@ -1,0 +1,86 @@
+{
+  "zh-hk": {
+    "heroEyebrow": "香港業餘游泳總會註冊泳會，成立於 1987 年",
+    "heroScript": "Dive in",
+    "heroTitleTop": "太平洋",
+    "heroTitleBottom": "游泳會",
+    "heroSubtitle": "Pacific Swimming Club",
+    "heroTagline": "專業訓練，用心策劃泳班，培育優秀泳手。",
+    "ctaPrimary": "認識太平洋",
+    "ctaSecondary": "最新泳會消息",
+    "towelText": "毛巾 拖鞋 水花 陽光 泳池",
+    "newsTitle": "泳會消息",
+    "aboutTitle": "泳會簡介",
+    "aboutBody": "太平洋游泳會成立於 1987 年，並向「香港業餘游泳總會」註冊為所屬泳會，其後獲評選為第一批地區性重點游泳會。本會積極參與泳界工作，培訓出不少優秀運動員，被評選為全港最佳的地區性泳會之一。",
+    "stats": [
+      {
+        "value": "1987",
+        "label": "成立年份"
+      },
+      {
+        "value": "68",
+        "label": "青少年組泳手打破香港分齡紀錄次數"
+      },
+      {
+        "value": "37",
+        "label": "本會教練團成員"
+      }
+    ]
+  },
+  "zh-cn": {
+    "heroEyebrow": "香港业余游泳总会注册泳会，成立于 1987 年",
+    "heroScript": "Dive in",
+    "heroTitleTop": "太平洋",
+    "heroTitleBottom": "游泳会",
+    "heroSubtitle": "Pacific Swimming Club",
+    "heroTagline": "专业训练，用心策划泳班，培育优秀泳手。",
+    "ctaPrimary": "认识太平洋",
+    "ctaSecondary": "最新泳会消息",
+    "towelText": "毛巾 拖鞋 水花 阳光 泳池",
+    "newsTitle": "泳会消息",
+    "aboutTitle": "泳会简介",
+    "aboutBody": "太平洋游泳会成立于 1987 年，并向“香港业余游泳总会”注册为所属泳会，其后获评选为第一批地区性重点游泳会。本会积极参与泳界工作，培训出不少优秀运动员，被评选为全港最佳的地区性泳会之一。",
+    "stats": [
+      {
+        "value": "1987",
+        "label": "成立年份"
+      },
+      {
+        "value": "68",
+        "label": "青少年组泳手打破香港分龄纪录次数"
+      },
+      {
+        "value": "37",
+        "label": "本会教练团成员"
+      }
+    ]
+  },
+  "en": {
+    "heroEyebrow": "Registered with the Hong Kong Amateur Swimming Association, since 1987",
+    "heroScript": "Dive in",
+    "heroTitleTop": "Pacific",
+    "heroTitleBottom": "Swimming Club",
+    "heroSubtitle": "太平洋游泳會",
+    "heroTagline": "Professional coaching, carefully planned classes, and champions in the making.",
+    "ctaPrimary": "Meet the club",
+    "ctaSecondary": "Latest news",
+    "towelText": "TOWEL SLIPPERS SPLASH SUNLIGHT POOLSIDE",
+    "newsTitle": "Club News",
+    "aboutTitle": "About the Club",
+    "aboutBody": "Pacific Swimming Club was founded in 1987 and registered with the Hong Kong Amateur Swimming Association. It was later named one of the first batch of key district swimming clubs, and is recognised as one of the best district clubs in Hong Kong for its active role in the swimming community and the many outstanding athletes it has trained.",
+    "stats": [
+      {
+        "value": "1987",
+        "label": "Year founded"
+      },
+      {
+        "value": "68",
+        "label": "Hong Kong age-group records broken by our youth swimmers"
+      },
+      {
+        "value": "37",
+        "label": "Coaches on the club team"
+      }
+    ]
+  }
+}

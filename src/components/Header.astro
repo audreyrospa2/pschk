@@ -1,0 +1,45 @@
+---
+import { locales, pages, ui, langLabel, langName, type Locale } from '../i18n/ui';
+interface Props { lang: Locale; slug?: string }
+const { lang, slug = '' } = Astro.props;
+const t = ui[lang];
+---
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="brand" href={`/${lang}/`}>
+      <svg viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#ffd23f" />
+        <path d="M5 24 15 9l5 8 3-4 8 11z" fill="#0f1f4d" />
+        <path d="M3 28q3.5-3 7 0t7 0 7 0 7 0" fill="none" stroke="#2f5fe0" stroke-width="2.4" stroke-linecap="round" />
+      </svg>
+      <span>{t.siteName}</span>
+    </a>
+
+    <nav class="nav" aria-label="Main">
+      <ul>
+        {pages.map((p) => {
+          const label = t.nav[p.key];
+          return (
+            <li>
+              {p.ready ? (
+                <a href={`/${lang}/${p.slug ? p.slug + '/' : ''}`} aria-current={p.slug === slug ? 'page' : undefined}>{label}</a>
+              ) : (
+                <span class="soon" title={t.soon}>{label}</span>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="lang" role="group" aria-label={t.langMenu}>
+      {locales.map((l) => (
+        <a href={`/${l}/${slug ? slug + '/' : ''}`} data-lang={l} lang={l === 'en' ? 'en' : l === 'zh-cn' ? 'zh-CN' : 'zh-HK'} title={langName[l]} aria-current={l === lang ? 'true' : undefined}>{langLabel[l]}</a>
+      ))}
+    </div>
+
+    <button class="menu-btn" aria-expanded="false" aria-label={t.menu}>
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>

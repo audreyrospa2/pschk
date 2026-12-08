@@ -1,0 +1,119 @@
+---
+interface Props { t: Record<string, any> }
+const { t } = Astro.props;
+const towelLines = [172, 202, 232, 262, 292];
+---
+<section class="hero">
+  <p class="ledger" aria-hidden="true">towel &nbsp; slippers &nbsp; sunlight &nbsp; poolside</p>
+
+  <div class="wrap hero-copy">
+    <div class="hero-meta">
+      <p class="eyebrow">{t.heroEyebrow}</p>
+    </div>
+    <h1 class="hero-title">
+      <span class="script" aria-hidden="true">{t.heroScript}</span>
+      <span class="l1">{t.heroTitleTop}</span><span class="l2">{t.heroTitleBottom}</span>
+    </h1>
+    <p class="hero-sub">{t.heroSubtitle}</p>
+    <div class="hero-row">
+      <p class="hero-tag">{t.heroTagline}</p>
+      <div class="cta">
+        <a class="btn yellow" href="#about">{t.ctaPrimary}</a>
+        <a class="btn ghost" href="#news">{t.ctaSecondary}</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- The clothesline: towels and flip-flops hung out to dry above the pool -->
+  <div class="hero-fg" aria-hidden="true">
+    <svg viewBox="0 0 1200 430">
+      <defs>
+        <!-- hand-drawn wobble -->
+        <filter id="rough" x="-8%" y="-8%" width="116%" height="116%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="4" />
+        </filter>
+        <pattern id="hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+          <line x1="0" y1="0" x2="0" y2="9" stroke="#0f1f4d" stroke-width="1.2" stroke-opacity=".4" />
+        </pattern>
+        <path id="pathA" d="M192 92H284V232q-23 16-46 0t-46 0Z" />
+        <path id="pathB" d="M426 140H584V345q-39 22-79 0t-79 0Z" />
+        <path id="pathC" d="M1005 82H1105V215q-25 14-50 0t-50 0Z" />
+        <clipPath id="clipA"><use href="#pathA" /></clipPath>
+        <clipPath id="clipB"><use href="#pathB" /></clipPath>
+        <clipPath id="clipC"><use href="#pathC" /></clipPath>
+        <g id="flip">
+          <path d="M0 8C-38 10-44 70-40 110-36 150-22 160 0 160 22 160 36 150 40 110 44 70 38 10 0 8Z" fill="#ff7a6e" stroke="#0f1f4d" stroke-width="2.4" stroke-linejoin="round" />
+          <path d="M0 24C-26 28-30 72-27 108-24 138-14 146 0 146 14 146 24 138 27 108 30 72 26 28 0 24Z" fill="none" stroke="#0f1f4d" stroke-width="1.2" stroke-opacity=".5" stroke-dasharray="6 4" />
+          <path d="M-29 58Q0 4 29 58" fill="none" stroke="#0f1f4d" stroke-width="13" stroke-linecap="round" />
+          <path d="M-29 58Q0 4 29 58" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+          <rect x="-7" y="-10" width="14" height="34" rx="3" fill="#ffd23f" stroke="#0f1f4d" stroke-width="1.8" />
+        </g>
+      </defs>
+
+      <g filter="url(#rough)" stroke-linejoin="round" stroke-linecap="round">
+        <!-- thin rope, drawn twice for a pencil feel -->
+        <path d="M-10 70Q600 140 1210 60" fill="none" stroke="#fff" stroke-width="1.4" />
+        <path d="M-10 72Q600 143 1210 63" fill="none" stroke="#fff" stroke-width=".8" stroke-opacity=".5" />
+        <path id="rope" d="M-10 70Q600 140 1210 60" fill="none" />
+        <text fill="#fff" font-size="60" letter-spacing="6" word-spacing="20" text-anchor="middle" dy="-4"
+            style="font-family:'Sacramento',cursive">
+          <textPath href="#rope" startOffset="50%">just keep swimming just keep swimming just keep swimming</textPath>
+        </text>
+
+        <!-- wind streaks from the right -->
+        <g class="gust" fill="none" stroke="#fff" stroke-width="1.4" stroke-opacity=".55" stroke-dasharray="70 40">
+          <path d="M1200 150q-70-14-150 4" />
+          <path d="M1200 215q-90-10-190 8" />
+          <path d="M1200 280q-60-8-130 6" />
+        </g>
+
+        <!-- small blue towel -->
+        <g class="sway">
+          <use href="#pathA" fill="#8fb2ff" stroke="#0f1f4d" stroke-width="2.4" />
+          <use href="#pathA" transform="translate(2.5 -1.5)" fill="none" stroke="#0f1f4d" stroke-width="1" stroke-opacity=".5" />
+          <g clip-path="url(#clipA)">
+            <rect x="238" y="92" width="50" height="160" fill="url(#hatch)" />
+            <path d="M186 150H292M186 172H292" stroke="#0f1f4d" stroke-width="1.6" fill="none" />
+          </g>
+          <rect x="199" y="80" width="14" height="30" rx="3" fill="#ffd23f" stroke="#0f1f4d" stroke-width="1.8" />
+          <rect x="264" y="82" width="14" height="30" rx="3" fill="#ffd23f" stroke="#0f1f4d" stroke-width="1.8" />
+        </g>
+
+        <!-- big towel on a pink rod -->
+        <g class="sway d2">
+          <path d="M447 101 430 131M560 100 580 131" stroke="#fff" stroke-width="1.4" fill="none" />
+          <rect x="420" y="130" width="170" height="10" rx="5" fill="#ff9fc0" stroke="#0f1f4d" stroke-width="2" />
+          <use href="#pathB" fill="#fff" stroke="#0f1f4d" stroke-width="2.4" />
+          <use href="#pathB" transform="translate(3 -2)" fill="none" stroke="#0f1f4d" stroke-width="1" stroke-opacity=".5" />
+          <g clip-path="url(#clipB)">
+            <rect x="520" y="140" width="70" height="210" fill="url(#hatch)" />
+            <g transform="rotate(-12 505 240)" fill="#2f5fe0" font-size="15" letter-spacing="2" style="font-family:var(--sans)">
+              {towelLines.map((y, i) => <text x={360 + (i % 2) * 40} y={y}>{t.towelText}</text>)}
+            </g>
+            <path d="M420 306H590" stroke="#ff9fc0" stroke-width="8" />
+            <path d="M420 306H590" stroke="#0f1f4d" stroke-width="1.2" transform="translate(0 4)" />
+          </g>
+          <rect x="440" y="88" width="14" height="30" rx="3" fill="#ffd23f" stroke="#0f1f4d" stroke-width="1.8" />
+          <rect x="553" y="87" width="14" height="30" rx="3" fill="#ffd23f" stroke="#0f1f4d" stroke-width="1.8" />
+        </g>
+
+        <!-- flip-flops (lighter, so they lift more) -->
+        <g transform="translate(800 92)"><g class="sway light d3"><use href="#flip" /></g></g>
+        <g transform="translate(885 90)"><g class="sway light"><use href="#flip" /></g></g>
+
+        <!-- navy hand towel -->
+        <g class="sway d2">
+          <use href="#pathC" fill="#3a5bd0" stroke="#0f1f4d" stroke-width="2.4" />
+          <use href="#pathC" transform="translate(2.5 -1.5)" fill="none" stroke="#0f1f4d" stroke-width="1" stroke-opacity=".5" />
+          <g clip-path="url(#clipC)">
+            <rect x="1060" y="82" width="50" height="140" fill="url(#hatch)" />
+            <path d="M1000 130H1110M1000 148H1110" stroke="#fff" stroke-width="2" fill="none" />
+          </g>
+          <rect x="1011" y="70" width="14" height="30" rx="3" fill="#ffd23f" stroke="#0f1f4d" stroke-width="1.8" />
+          <rect x="1085" y="64" width="14" height="30" rx="3" fill="#ffd23f" stroke="#0f1f4d" stroke-width="1.8" />
+        </g>
+      </g>
+    </svg>
+  </div>
+</section>

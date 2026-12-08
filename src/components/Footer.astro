@@ -1,0 +1,37 @@
+---
+import { pages, ui, type Locale } from '../i18n/ui';
+import settings from '../content/settings.json';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const t = ui[lang];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="foot-band">
+    <div class="wrap">
+      <p class="fax">{t.fax}: {settings.fax}</p>
+      <div class="social">
+        {settings.facebook && (
+          <a href={settings.facebook} aria-label="Facebook" rel="noopener" target="_blank">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z" /></svg>
+          </a>
+        )}
+        {settings.instagram && (
+          <a href={settings.instagram} aria-label="Instagram" rel="noopener" target="_blank">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none" /></svg>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+  <div class="foot-strip">
+    <div class="wrap">
+      <ul>
+        {pages.filter((p) => p.ready).map((p) => (
+          <li><a href={`/${lang}/${p.slug ? p.slug + '/' : ''}`}>{t.nav[p.key]}</a></li>
+        ))}
+      </ul>
+      <p>©{year} Pacific Swimming Club. All rights reserved.</p>
+    </div>
+  </div>
+</footer>

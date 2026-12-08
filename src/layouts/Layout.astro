@@ -1,0 +1,55 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { locales, htmlLang, ui, type Locale } from '../i18n/ui';
+
+interface Props { lang: Locale; title?: string; description?: string; slug?: string }
+const { lang, title, description = '', slug = '' } = Astro.props;
+const pageTitle = title ? `${title} | ${ui[lang].siteName}` : ui[lang].siteName;
+const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
+
+const fontFamilies = {
+  'zh-hk': 'Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700',
+  'zh-cn': 'Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700',
+  en: 'DM+Sans:wght@400;500;700',
+}[lang];
+const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies}&family=Playfair+Display:ital,wght@0,800;1,600&family=Sacramento&display=swap`;
+
+---
+<!doctype html>
+<html lang={htmlLang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href={fontsHref} />
+    {locales.map((l) => (
+      <link rel="alternate" hreflang={htmlLang[l]} href={`${site}/${l}/${slug ? slug + '/' : ''}`} />
+    ))}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header lang={lang} slug={slug} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} />
+  </body>
+</html>
+<script>
+  // remember the visitor's language choice for the root redirect
+  document.querySelectorAll<HTMLAnchorElement>('.lang a').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem('psc-lang', a.dataset.lang || ''); } catch {}
+    })
+  );
+  const header = document.querySelector('.site-header');
+  const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+  btn?.addEventListener('click', () => {
+    const open = header?.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(!!open));
+  });
+</script>

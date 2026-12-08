@@ -1,0 +1,73 @@
+# Admin panel (Sveltia CMS). Edits are committed to GitHub, then the
+# GitHub Action rebuilds and uploads the site over FTP automatically.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO   # <-- change this
+  branch: main
+
+media_folder: public/uploads
+public_folder: /uploads
+
+i18n:
+  structure: single_file
+  locales: [zh-hk, zh-cn, en]
+  default_locale: zh-hk
+
+collections:
+  - name: pages
+    label: Pages
+    files:
+      - name: home
+        label: Home page
+        file: src/content/home.json
+        format: json
+        i18n: true
+        fields:
+          - { name: heroEyebrow,     label: Hero - small line,          widget: string, i18n: true }
+          - { name: heroScript,      label: Hero - script word,         widget: string, i18n: true }
+          - { name: heroTitleTop,    label: Hero - title line 1,        widget: string, i18n: true }
+          - { name: heroTitleBottom, label: Hero - title line 2,        widget: string, i18n: true }
+          - { name: heroSubtitle,    label: Hero - subtitle,            widget: string, i18n: true }
+          - { name: heroTagline,     label: Hero - tagline,             widget: string, i18n: true }
+          - { name: ctaPrimary,      label: Hero - button 1 (About),    widget: string, i18n: true }
+          - { name: ctaSecondary,    label: Hero - button 2 (News),     widget: string, i18n: true }
+          - { name: towelText,       label: Text printed on the towel,  widget: string, i18n: true }
+          - { name: aboutTitle,      label: About - heading,            widget: string, i18n: true }
+          - { name: aboutBody,       label: About - text,               widget: text,   i18n: true }
+          - name: stats
+            label: About - numbers
+            widget: list
+            i18n: true
+            fields:
+              - { name: value, label: Number, widget: string }
+              - { name: label, label: Label,  widget: string }
+          - { name: newsTitle,       label: News - heading,             widget: string, i18n: true }
+
+  - name: news
+    label: Club news
+    folder: src/content/news
+    format: json
+    extension: json
+    create: true
+    i18n: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields: [date]
+    fields:
+      - { name: title, label: Title, widget: string, i18n: true }
+      - { name: date,  label: Date,  widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
+      - { name: image, label: Photo, widget: image, required: false, i18n: duplicate }
+      - { name: body,  label: Article, widget: text, i18n: true }
+
+  - name: settings
+    label: Site settings
+    files:
+      - name: site
+        label: Contact and social links
+        file: src/content/settings.json
+        format: json
+        fields:
+          - { name: fax,       label: Fax number,    widget: string }
+          - { name: facebook,  label: Facebook URL,  widget: string, required: false }
+          - { name: instagram, label: Instagram URL, widget: string, required: false }

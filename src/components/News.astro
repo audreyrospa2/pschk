@@ -1,0 +1,83 @@
+---
+import { ui, type Locale } from '../i18n/ui';
+interface Item { id: string; title: string; body: string; date: string; dateText: string; image?: string | null }
+interface Props { lang: Locale; title: string; items: Item[] }
+const { lang, title, items } = Astro.props;
+const t = ui[lang];
+const json = JSON.stringify(items).replace(/</g, '\\u003c');
+---
+<section id="news" class="news">
+  <div class="wrap">
+    <div class="sec-head"><span class="pillbar"></span><h2>{title}</h2><span class="pillbar"></span></div>
+
+    <div class="slider">
+      <button class="arrow" data-dir="-1" aria-label={t.scrollPrev}>‹</button>
+      <ul class="track">
+        {items.map((n, i) => (
+          <li>
+            <button class="card" data-i={i}>
+              <span class="thumb">
+                {n.image ? <img src={n.image} alt="" loading="lazy" /> : (
+                  <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 70q25-18 50 0t50 0 50 0 50 0v50H0z" fill="#fff" opacity=".35" /><path d="M0 92q25-18 50 0t50 0 50 0 50 0v28H0z" fill="#fff" opacity=".5" /></svg>
+                )}
+              </span>
+              <span class="card-title">{n.title}</span>
+              <span class="card-date">{n.dateText}</span>
+              <span class="card-excerpt">{n.body}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <button class="arrow" data-dir="1" aria-label={t.scrollNext}>›</button>
+    </div>
+  </div>
+
+  <dialog id="news-dialog" class="viewer" aria-labelledby="nv-title">
+    <button class="vclose" aria-label={t.close}>×</button>
+    <div class="vbody">
+      <img id="nv-img" alt="" hidden />
+      <div class="vtext">
+        <p id="nv-date"></p>
+        <h3 id="nv-title"></h3>
+        <p id="nv-body"></p>
+      </div>
+    </div>
+    <div class="vnav">
+      <button id="nv-prev" aria-label={t.prev}>‹</button>
+      <button id="nv-next" aria-label={t.next}>›</button>
+    </div>
+  </dialog>
+
+  <script type="application/json" id="news-data" set:html={json}></script>
+</section>
+
+<script>
+  const data = JSON.parse(document.getElementById('news-data')!.textContent || '[]');
+  const dlg = document.getElementById('news-dialog') as HTMLDialogElement;
+  const track = document.querySelector('.news .track') as HTMLElement;
+  const img = document.getElementById('nv-img') as HTMLImageElement;
+  let idx = 0;
+
+  function show(i: number) {
+    idx = (i + data.length) % data.length;
+    const n = data[idx];
+    document.getElementById('nv-title')!.textContent = n.title;
+    document.getElementById('nv-date')!.textContent = n.dateText;
+    document.getElementById('nv-body')!.textContent = n.body;
+    if (n.image) { img.src = n.image; img.hidden = false; } else { img.hidden = true; }
+    dlg.classList.toggle('no-img', !n.image);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('.news .card').forEach((c) =>
+    c.addEventListener('click', () => { show(Number(c.dataset.i)); dlg.showModal(); })
+  );
+  document.querySelectorAll<HTMLButtonElement>('.news .arrow').forEach((a) =>
+    a.addEventListener('click', () =>
+      track.scrollBy({ left: Number(a.dataset.dir) * track.clientWidth * 0.8, behavior: 'smooth' })
+    )
+  );
+  document.getElementById('nv-prev')!.addEventListener('click', () => show(idx - 1));
+  document.getElementById('nv-next')!.addEventListener('click', () => show(idx + 1));
+  dlg.querySelector('.vclose')!.addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+</script>

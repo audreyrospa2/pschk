@@ -1,0 +1,17 @@
+---
+interface Props { t: Record<string, any> }
+const { t } = Astro.props;
+---
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="sec-head"><span class="pillbar"></span><h2>{t.aboutTitle}</h2><span class="pillbar"></span></div>
+    <div class="about-grid">
+      <p class="about-body">{t.aboutBody}</p>
+      <dl class="stats">
+        {t.stats.map((s: { value: string; label: string }) => (
+          <div><dt>{s.value}</dt><dd>{s.label}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

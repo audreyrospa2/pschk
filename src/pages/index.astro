@@ -1,0 +1,33 @@
+---
+// Root: pick a language from the saved choice or the browser setting.
+// Visitors without JavaScript get the Traditional Chinese site.
+---
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>太平洋游泳會 Pacific Swimming Club</title>
+    <meta http-equiv="refresh" content="1; url=/zh-hk/" />
+    <link rel="canonical" href="/zh-hk/" />
+    <script is:inline>
+      (function () {
+        var to = 'zh-hk';
+        try {
+          var saved = localStorage.getItem('psc-lang');
+          if (saved === 'zh-hk' || saved === 'zh-cn' || saved === 'en') to = saved;
+          else {
+            var l = (navigator.language || '').toLowerCase();
+            if (/^zh-(cn|sg|hans)/.test(l)) to = 'zh-cn';
+            else if (l.indexOf('zh') === 0) to = 'zh-hk';
+            else if (l.indexOf('en') === 0) to = 'en';
+          }
+        } catch (e) {}
+        location.replace('/' + to + '/');
+      })();
+    </script>
+  </head>
+  <body>
+    <p><a href="/zh-hk/">繁體中文</a> · <a href="/zh-cn/">简体中文</a> · <a href="/en/">English</a></p>
+  </body>
+</html>
