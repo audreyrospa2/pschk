@@ -22,17 +22,20 @@ export const ui = {
     nav: { home: '首頁', about: '關於我們', classes: '泳班資訊', coaches: '教練資訊', competitions: '比賽活動' },
     soon: '即將推出', menu: '選單', fax: '傳真號碼', close: '關閉', prev: '上一則', next: '下一則',
     scrollPrev: '向左', scrollNext: '向右', notFound: '找不到頁面', backHome: '返回首頁', langMenu: '語言',
+    tags: { achievement: '泳會成就', notice: '通告', event: '活動' }, seeAll: '查看全部',
   },
   'zh-cn': {
     siteName: '太平洋游泳会',
     nav: { home: '首页', about: '关于我们', classes: '泳班资讯', coaches: '教练资讯', competitions: '比赛活动' },
     soon: '即将推出', menu: '菜单', fax: '传真号码', close: '关闭', prev: '上一则', next: '下一则',
     scrollPrev: '向左', scrollNext: '向右', notFound: '找不到页面', backHome: '返回首页', langMenu: '语言',
+    tags: { achievement: '泳会成就', notice: '通告', event: '活动' }, seeAll: '查看全部',
   },
   en: {
     siteName: 'Pacific Swimming Club',
     nav: { home: 'Home', about: 'About Us', classes: 'Classes', coaches: 'Coaches', competitions: 'Competitions' },
     soon: 'Coming soon', menu: 'Menu', fax: 'Fax', close: 'Close', prev: 'Previous', next: 'Next',
     scrollPrev: 'Scroll left', scrollNext: 'Scroll right', notFound: 'Page not found', backHome: 'Back to home', langMenu: 'Language',
+    tags: { achievement: 'Achievement', notice: 'Notice', event: 'Event' }, seeAll: 'See all',
   },
 } as const;

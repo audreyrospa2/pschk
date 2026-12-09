@@ -1,7 +1,7 @@
 {
   "zh-hk": {
-    "heroEyebrow": "香港業餘游泳總會註冊泳會，成立於 1987 年",
-    "heroScript": "Dive in",
+    "heroEyebrow": "香港業餘游泳總會註冊泳會",
+    "heroScript": "創會\n一九八七" ,
     "heroTitleTop": "太平洋",
     "heroTitleBottom": "游泳會",
     "heroSubtitle": "Pacific Swimming Club",
@@ -28,8 +28,8 @@
     ]
   },
   "zh-cn": {
-    "heroEyebrow": "香港业余游泳总会注册泳会，成立于 1987 年",
-    "heroScript": "Dive in",
+    "heroEyebrow": "香港业余游泳总会注册泳会",
+    "heroScript": "创会\n一九八七",
     "heroTitleTop": "太平洋",
     "heroTitleBottom": "游泳会",
     "heroSubtitle": "Pacific Swimming Club",
@@ -56,8 +56,8 @@
     ]
   },
   "en": {
-    "heroEyebrow": "Registered with the Hong Kong Amateur Swimming Association, since 1987",
-    "heroScript": "Dive in",
+    "heroEyebrow": "Registered with the Hong Kong Amateur Swimming Association",
+    "heroScript": "Since\n1987",
     "heroTitleTop": "Pacific",
     "heroTitleBottom": "Swimming Club",
     "heroSubtitle": "太平洋游泳會",

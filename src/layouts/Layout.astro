@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import FloatyDefs from '../components/FloatyDefs.astro';
 import { locales, htmlLang, ui, type Locale } from '../i18n/ui';
 
 interface Props { lang: Locale; title?: string; description?: string; slug?: string }
@@ -9,12 +10,12 @@ const { lang, title, description = '', slug = '' } = Astro.props;
 const pageTitle = title ? `${title} | ${ui[lang].siteName}` : ui[lang].siteName;
 const site = Astro.site ? Astro.site.href.replace(/\/$/, '') : '';
 
-const fontFamilies = {
-  'zh-hk': 'Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700',
-  'zh-cn': 'Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700',
-  en: 'DM+Sans:wght@400;500;700',
+const cjk = {
+  'zh-hk': '&family=Noto+Serif+TC:wght@700;900&family=Noto+Sans+TC:wght@400;500;700',
+  'zh-cn': '&family=Noto+Serif+SC:wght@700;900&family=Noto+Sans+SC:wght@400;500;700',
+  en: '',
 }[lang];
-const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies}&family=Playfair+Display:ital,wght@0,800;1,600&family=Sacramento&display=swap`;
+const fontsHref = `https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Sacramento${cjk}&display=swap`;
 
 ---
 <!doctype html>
@@ -31,8 +32,19 @@ const fontsHref = `https://fonts.googleapis.com/css2?family=${fontFamilies}&fami
     {locales.map((l) => (
       <link rel="alternate" hreflang={htmlLang[l]} href={`${site}/${l}/${slug ? slug + '/' : ''}`} />
     ))}
+    {lang === 'en' && <link rel="preload" href="/fonts/Manrope/Manrope-Variable.woff2" as="font" type="font/woff2" crossorigin />}
   </head>
   <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="grit" x="-5%" y="-5%" width="110%" height="110%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5" result="warp" />
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="4" xChannelSelector="R" yChannelSelector="G" result="rough" />
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="1" seed="9" result="grain" />
+        <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -9 6.6" result="holes" />
+        <feComposite in="rough" in2="holes" operator="in" />
+      </filter>
+    </svg>
+    <FloatyDefs />
     <a class="skip" href="#main">Skip to content</a>
     <Header lang={lang} slug={slug} />
     <main id="main"><slot /></main>

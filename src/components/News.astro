@@ -1,34 +1,45 @@
 ---
 import { ui, type Locale } from '../i18n/ui';
-interface Item { id: string; title: string; body: string; date: string; dateText: string; image?: string | null }
-interface Props { lang: Locale; title: string; items: Item[] }
-const { lang, title, items } = Astro.props;
+interface Item { id: string; title: string; body: string; date: string; dateText: string; category: 'achievement' | 'notice' | 'event'; image?: string | null }
+interface Props { lang: Locale; title: string; items: Item[]; allHref?: string }
+const { lang, title, items, allHref } = Astro.props;
 const t = ui[lang];
 const json = JSON.stringify(items).replace(/</g, '\\u003c');
+import Floaties from './Floaties.astro';
 ---
 <section id="news" class="news">
-  <div class="wrap">
-    <div class="sec-head"><span class="pillbar"></span><h2>{title}</h2><span class="pillbar"></span></div>
+  <p class="vert-word" aria-hidden="true">NEWS</p>
+  <h2 class="sr-only">{title}</h2>
+  <Floaties set="news" />
 
-    <div class="slider">
-      <button class="arrow" data-dir="-1" aria-label={t.scrollPrev}>‹</button>
-      <ul class="track">
-        {items.map((n, i) => (
-          <li>
-            <button class="card" data-i={i}>
-              <span class="thumb">
-                {n.image ? <img src={n.image} alt="" loading="lazy" /> : (
-                  <svg viewBox="0 0 200 120" aria-hidden="true"><path d="M0 70q25-18 50 0t50 0 50 0 50 0v50H0z" fill="#fff" opacity=".35" /><path d="M0 92q25-18 50 0t50 0 50 0 50 0v28H0z" fill="#fff" opacity=".5" /></svg>
-                )}
-              </span>
-              <span class="card-title">{n.title}</span>
-              <span class="card-date">{n.dateText}</span>
-              <span class="card-excerpt">{n.body}</span>
-            </button>
-          </li>
-        ))}
-      </ul>
-      <button class="arrow" data-dir="1" aria-label={t.scrollNext}>›</button>
+  <div class="news-inner">
+    <ul class="track">
+      {items.map((n, i) => (
+        <li>
+          <button class="card" data-i={i}>
+            <span class="thumb">
+              {n.image ? <img src={n.image} alt="" loading="lazy" /> : (
+                <svg viewBox="0 0 200 150" aria-hidden="true"><path d="M0 90q25-18 50 0t50 0 50 0 50 0v60H0z" fill="#fff" opacity=".35" /><path d="M0 116q25-18 50 0t50 0 50 0 50 0v34H0z" fill="#fff" opacity=".5" /></svg>
+              )}
+            </span>
+            <span class="card-title">{n.title}</span>
+            <span class="card-meta">
+              <time class="card-date">{n.dateText}</time>
+              <span class={`tag ${n.category}`}>{t.tags[n.category]}</span>
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <div class="news-foot">
+      <div class="arrows">
+        <button class="arrow" data-dir="-1" aria-label={t.scrollPrev}><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" /></svg></button>
+        <button class="arrow" data-dir="1" aria-label={t.scrollNext}><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></button>
+      </div>
+      {allHref && (
+        <a class="all-btn" href={allHref}>{t.seeAll}<span class="dot"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" /></svg></span></a>
+      )}
     </div>
   </div>
 
@@ -56,7 +67,17 @@ const json = JSON.stringify(items).replace(/</g, '\\u003c');
   const dlg = document.getElementById('news-dialog') as HTMLDialogElement;
   const track = document.querySelector('.news .track') as HTMLElement;
   const img = document.getElementById('nv-img') as HTMLImageElement;
+  const prev = document.querySelector<HTMLButtonElement>('.news .arrow[data-dir="-1"]')!;
+  const next = document.querySelector<HTMLButtonElement>('.news .arrow[data-dir="1"]')!;
   let idx = 0;
+
+  function sync() {
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+  }
+  track.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
 
   function show(i: number) {
     idx = (i + data.length) % data.length;

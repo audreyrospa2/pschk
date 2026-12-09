@@ -19,11 +19,9 @@ entries.sort((a, b) => b.data['zh-hk'].date.localeCompare(a.data['zh-hk'].date))
 const items = entries.map((e) => {
   const d = e.data[lang];
   return {
-    id: e.id,
-    title: d.title,
-    body: d.body,
-    date: d.date,
-    dateText: new Date(d.date + 'T00:00:00').toLocaleDateString(dateLocale[lang], { year: 'numeric', month: 'long', day: 'numeric' }),
+    id: e.id, title: d.title, body: d.body, date: d.date,
+    dateText: d.date.replace(/-/g, '.'),   // 2021.11.07, same in every language
+    category: d.category,
     image: d.image || null,
   };
 });

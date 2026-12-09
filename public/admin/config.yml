@@ -24,7 +24,7 @@ collections:
         i18n: true
         fields:
           - { name: heroEyebrow,     label: Hero - small line,          widget: string, i18n: true }
-          - { name: heroScript,      label: Hero - script word,         widget: string, i18n: true }
+          - { name: heroScript, label: "Hero - small side text (2 lines)", widget: text, i18n: true }
           - { name: heroTitleTop,    label: Hero - title line 1,        widget: string, i18n: true }
           - { name: heroTitleBottom, label: Hero - title line 2,        widget: string, i18n: true }
           - { name: heroSubtitle,    label: Hero - subtitle,            widget: string, i18n: true }
@@ -58,6 +58,8 @@ collections:
       - { name: title, label: Title, widget: string, i18n: true }
       - { name: date,  label: Date,  widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD", i18n: duplicate }
       - { name: image, label: Photo, widget: image, required: false, i18n: duplicate }
+      - { name: category, label: Tag, widget: select, default: achievement, i18n: duplicate, 
+          options: [{ label: "Achievement", value: achievement }, { label: "Notice", value: notice }, { label: "Event", value: event }] }
       - { name: body,  label: Article, widget: text, i18n: true }
 
   - name: settings

@@ -6,6 +6,7 @@ const localized = z.object({
   body: z.string(),
   date: z.string(),
   image: z.string().nullish(),
+  category: z.enum(['achievement', 'notice', 'event']).default('achievement'),
 });
 
 const news = defineCollection({

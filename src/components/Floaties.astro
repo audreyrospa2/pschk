@@ -1,0 +1,20 @@
+---
+interface Props { set: 'about' | 'news' }
+const { set } = Astro.props;
+const sets = {
+  about: [
+    { i: 'goggles', c: 'a1' }, { i: 'whistle', c: 'a2' }, { i: 'cap', c: 'a3' },
+    { i: 'board', c: 'a4' }, { i: 'ring', c: 'a5' }, { i: 'bubbles', c: 'a6 rise' },
+    { i: 'sparkle', c: 'a7 twinkle' }, { i: 'sparkle', c: 'a8 twinkle' },
+  ],
+  news: [
+    { i: 'medal', c: 'n1' }, { i: 'bubbles', c: 'n2 rise' }, { i: 'squiggle', c: 'n3' },
+    { i: 'sparkle', c: 'n4 twinkle' }, { i: 'sparkle', c: 'n5 twinkle' },
+  ],
+};
+---
+<div class="floaties" aria-hidden="true">
+  {sets[set].map(({ i, c }) => (
+    <svg class={`fl ${c}`} viewBox="0 0 120 120"><use href={`#i-${i}`} /></svg>
+  ))}
+</div>

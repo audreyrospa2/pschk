@@ -2,25 +2,31 @@
 interface Props { t: Record<string, any> }
 const { t } = Astro.props;
 const towelLines = [172, 202, 232, 262, 292];
+const title = `${t.heroTitleTop}${t.heroTitleBottom}`;
+const isCjk = /[\u4e00-\u9fff]/.test(title);
 ---
 <section class="hero">
+
   <p class="ledger" aria-hidden="true">towel &nbsp; slippers &nbsp; sunlight &nbsp; poolside</p>
 
   <div class="wrap hero-copy">
     <div class="hero-meta">
       <p class="eyebrow">{t.heroEyebrow}</p>
     </div>
-    <h1 class="hero-title">
-      <span class="script" aria-hidden="true">{t.heroScript}</span>
-      <span class="l1">{t.heroTitleTop}</span><span class="l2">{t.heroTitleBottom}</span>
-    </h1>
-    <p class="hero-sub">{t.heroSubtitle}</p>
-    <div class="hero-row">
-      <p class="hero-tag">{t.heroTagline}</p>
-      <div class="cta">
-        <a class="btn yellow" href="#about">{t.ctaPrimary}</a>
-        <a class="btn ghost" href="#news">{t.ctaSecondary}</a>
-      </div>
+    <div class="lockup">
+      <h1 class="lk-title" aria-label={`${t.heroTitleTop}${t.heroTitleBottom}`}>
+        <span class="lk-row" aria-hidden="true">{t.heroTitleTop}</span>
+        <span class="lk-row lk-row2" aria-hidden="true">
+          <span>{t.heroTitleBottom}</span>
+          <span class="lk-side">{t.heroScript}</span>
+        </span>
+      </h1>
+      <!-- <div class="dims" aria-hidden="true"></div> -->
+      <p class="lk-tag">{t.heroTagline}</p>
+    </div>
+    <div class="cta">
+      <a class="btn yellow" href="#about">{t.ctaPrimary}</a>
+      <a class="btn ghost" href="#news">{t.ctaSecondary}</a>
     </div>
   </div>
 
