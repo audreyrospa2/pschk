@@ -26,17 +26,12 @@ jobs:
         env:
           SITE_URL: ${{ vars.SITE_URL }}
 
-      - name: Upload dist/ over FTP
+      - name: Upload dist via FTP
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        env:
-          NODE_OPTIONS: --tls-max-v1.2
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
           protocol: ftps
-          port: 21
-          security: loose
-          timeout: 120000
           local-dir: ./dist/
-          server-dir: ${{ vars.FTP_SERVER_DIR || './' }}
+          server-dir: ./public_html/
