@@ -10,7 +10,7 @@ export const langName: Record<Locale, string> = { 'zh-hk': '繁體中文', 'zh-c
 // Flip `ready` to true when you build each page (src/pages/[lang]/<slug>.astro).
 export const pages = [
   { key: 'home', slug: '', ready: true },
-  { key: 'about', slug: 'about', ready: false },
+  { key: 'about', slug: 'about', ready: true },
   { key: 'classes', slug: 'classes', ready: false },
   { key: 'coaches', slug: 'coaches', ready: false },
   { key: 'competitions', slug: 'competitions', ready: false },

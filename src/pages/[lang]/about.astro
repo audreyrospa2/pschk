@@ -1,0 +1,137 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../../layouts/Layout.astro';
+import PhotoFrame from '../../components/PhotoFrame.astro';
+import about from '../../content/about.json';
+import { locales, pages, ui, type Locale } from '../../i18n/ui';
+import '../../styles/about.css';
+
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+
+/* ───────── PHOTO PLACEHOLDERS ─────────
+   Drop your files into /public/images/ with these names (or change the names here).
+   A photo that doesn't exist yet simply shows a blue placeholder, so nothing breaks. */
+const PHOTOS = {
+  hero: '/images/about-hero.jpg',               // full-bleed swimmer, landscape, about 2400px wide
+  heroCutout: '/images/about-hero-cutout.png',  // OPTIONAL: same swimmer on a transparent background.
+  tagline: '/images/about-tagline.jpg',         // large landscape (5:4 or wider), layered over the tagline
+  story: '/images/about-story.jpg',             // portrait 4:5, next to the club story
+};
+/* ──────────────────────────────────── */
+
+const exists = (p: string) => fs.existsSync(path.join(process.cwd(), 'public', p));
+const photo = {
+  hero: exists(PHOTOS.hero) ? PHOTOS.hero : null,
+  heroCutout: exists(PHOTOS.heroCutout) ? PHOTOS.heroCutout : null,
+  tagline: exists(PHOTOS.tagline) ? PHOTOS.tagline : null,
+  story: exists(PHOTOS.story) ? PHOTOS.story : null,
+};
+
+const lang = Astro.params.lang as Locale;
+const t = (about as Record<Locale, any>)[lang];
+const classesReady = pages.find((p) => p.key === 'classes')?.ready;
+---
+<Layout lang={lang} slug="about" title={ui[lang].nav.about} description={t.storyParagraphs[0]}>
+  <!-- organic clip masks (the tagline photo uses CSS border-radius instead) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- tagline photo (5:4 frame): smooth S-step top-right, scooped step bottom-left -->
+      <clipPath id="ab-a" clipPathUnits="objectBoundingBox">
+        <path d="M.06 0H.66C.72 0 .755.03 .77.08C.79.15 .85.19 .94.19C.975.19 1 .22 1 .27V.925C1 .965 .97 1 .94 1H.34C.28 1 .25.97 .235.92C.21.85 .16.81 .1.81C.045.81 0 .775 0 .72V.075C0 .03 .025 0 .06 0Z" />
+      </clipPath>
+      <!-- story photo: rounded, top-right step -->
+      <clipPath id="ab-b" clipPathUnits="objectBoundingBox">
+        <path d="M.12 0H.62C.7 0 .74.04 .76.09C.79.16 .85.19 .92.19C.97.19 1 .23 1 .29V.88C1 .95.95 1 .88 1H.12C.05 1 0 .95 0 .88V.12C0 .05.05 0 .12 0Z" />
+      </clipPath>
+      <!-- note card: bottom-left step -->
+      <clipPath id="ab-note" clipPathUnits="objectBoundingBox">
+        <path d="M.07 0H.93C.97 0 1 .04 1 .09V.91C1 .96.97 1 .93 1H.36C.31 1 .29.97 .28.92C.27.85 .24.8 .18.8H.07C.03.8 0 .76 0 .7V.09C0 .04.03 0 .07 0Z" />
+      </clipPath>
+    </defs>
+  </svg>
+
+  <div class="ab" style={photo.hero ? `--hero:url(${photo.hero})` : undefined}>
+
+    <!-- 1 ─ HERO (boxed wrapper, full-viewport height) ───── -->
+    <div class="ab-frame">
+      <section class="ab-hero">
+        <div class="ab-hero-bg" aria-hidden="true"></div>
+
+        <h1 class="ab-display">{t.heroTitle}</h1>
+        <ul class="ab-meta">
+          <li>{t.metaLeft}</li><li>{t.metaMid}</li><li>{t.metaRight}</li>
+        </ul>
+
+        {photo.heroCutout && <img class="ab-cutout" src={photo.heroCutout} alt="" />}
+
+        <div class="ab-bottom">
+          <p class="ab-sub">{t.heroLine1}<br />{t.heroLine2}</p>
+
+          <div class="ab-cards">
+            <aside class="glass ab-card ab-card-a">
+              <span class="ab-thumb" aria-hidden="true"></span>
+              <div>
+                <h3>{t.card1Title}</h3>
+                <p>{t.card1Text}</p>
+                {classesReady && <a href={`/${lang}/classes/`}>{t.card1Link} →</a>}
+              </div>
+            </aside>
+            <aside class="glass ab-card ab-card-b">
+              <div>
+                <strong class="ab-big">{t.card2Value}</strong>
+                <p>{t.card2Label}</p>
+              </div>
+              <span class="ab-thumb ab-thumb-tall" aria-hidden="true"></span>
+            </aside>
+          </div>
+        </div>
+
+        {!photo.hero && import.meta.env.DEV && (
+          <p class="ab-hint ab-hint-hero">Hero photo placeholder<code>public{PHOTOS.hero}</code></p>
+        )}
+      </section>
+    </div>
+
+    <!-- 2 ─ TAGLINE: text behind a big image ─────────────── -->
+    <section class="ab-tag">
+      <div class="ab-tag-inner">
+        <div class="ab-tag-top">
+          <div class="ab-badge"><strong>{t.badgeValue}</strong><span>{t.badgeLabel}</span></div>
+          <aside class="ab-note">
+            <strong>{t.noteValue}</strong>
+            <div><h3>{t.noteTitle}</h3><p>{t.noteText}</p></div>
+          </aside>
+        </div>
+
+        <!-- both children share one grid cell: heading underneath, photo on top -->
+        <div class="ab-stage">
+          <h2 class="ab-statement">
+            <span class="ln ln1"><span class="pa">{t.line1a}</span><span class="pb">{t.line1b}</span></span>
+            <span class="ln ln2"><span class="pa">{t.line2a}</span><span class="pb">{t.line2b}</span></span>
+          </h2>
+          <PhotoFrame src={photo.tagline} shape="a" hint={PHOTOS.tagline} />
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 ─ CLUB STORY ───────────────────────────────────── -->
+    <section class="ab-story">
+      <div class="ab-story-card">
+        <div class="ab-story-text">
+          <p class="ab-eyebrow">{t.storyEyebrow}</p>
+          <h2>{t.storyTitle}</h2>
+          {t.storyParagraphs.map((p: string) => <p>{p}</p>)}
+          <ul class="ab-chips">{t.values.map((v: string) => <li>{v}</li>)}</ul>
+        </div>
+
+        <PhotoFrame src={photo.story} shape="b" hint={PHOTOS.story}>
+          <figcaption class="glass">{t.storyCaption}</figcaption>
+        </PhotoFrame>
+      </div>
+    </section>
+
+  </div>
+</Layout>

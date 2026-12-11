@@ -1,0 +1,107 @@
+{
+  "zh-hk": {
+    "heroTitle": "游得更遠",
+    "metaLeft": "創會 1987",
+    "metaMid": "香港",
+    "metaRight": "註冊泳會",
+    "heroLine1": "每一圈，",
+    "heroLine2": "一起游。",
+    "card1Title": "適合每個程度的泳班",
+    "card1Text": "從第一次下水到比賽當天，都有適合你的水道。",
+    "card1Link": "查看泳班",
+    "card2Value": "68",
+    "card2Label": "青少年組泳手打破香港分齡紀錄次數",
+    "badgeValue": "1987",
+    "badgeLabel": "成立年份",
+    "noteValue": "37",
+    "noteTitle": "值得信賴的教練團隊",
+    "noteText": "專業教練在全港各個泳池指導泳手。",
+    "line1a": "以水",
+    "line1b": "為本，",
+    "line2a": "以人",
+    "line2b": "為先。",
+    "storyEyebrow": "泳會故事",
+    "storyTitle": "立足地區，志在更遠",
+    "storyParagraphs": [
+      "太平洋游泳會成立於 1987 年，並向「香港業餘游泳總會」註冊為所屬泳會，其後獲評選為第一批地區性重點游泳會。",
+      "無論是剛學第一個動作，還是為下一場錦標賽備戰，這裡都有親切的教練和一群為你每一圈打氣的隊友。",
+      "本會積極參與泳界工作，培訓出不少優秀運動員，被評選為全港最佳的地區性泳會之一。"
+    ],
+    "values": [
+      "專業教練",
+      "友善社群",
+      "適合各年齡及程度"
+    ],
+    "storyCaption": "泳池訓練日"
+  },
+  "zh-cn": {
+    "heroTitle": "游得更远",
+    "metaLeft": "创会 1987",
+    "metaMid": "香港",
+    "metaRight": "注册泳会",
+    "heroLine1": "每一圈，",
+    "heroLine2": "一起游。",
+    "card1Title": "适合每个程度的泳班",
+    "card1Text": "从第一次下水到比赛当天，都有适合你的泳道。",
+    "card1Link": "查看泳班",
+    "card2Value": "68",
+    "card2Label": "青少年组泳手打破香港分龄纪录次数",
+    "badgeValue": "1987",
+    "badgeLabel": "成立年份",
+    "noteValue": "37",
+    "noteTitle": "值得信赖的教练团队",
+    "noteText": "专业教练在全港各个泳池指导泳手。",
+    "line1a": "以水",
+    "line1b": "为本，",
+    "line2a": "以人",
+    "line2b": "为先。",
+    "storyEyebrow": "泳会故事",
+    "storyTitle": "立足地区，志在更远",
+    "storyParagraphs": [
+      "太平洋游泳会成立于 1987 年，并向“香港业余游泳总会”注册为所属泳会，其后获评选为第一批地区性重点游泳会。",
+      "无论是刚学第一个动作，还是为下一场锦标赛备战，这里都有亲切的教练和一群为你每一圈打气的队友。",
+      "本会积极参与泳界工作，培训出不少优秀运动员，被评选为全港最佳的地区性泳会之一。"
+    ],
+    "values": [
+      "专业教练",
+      "友善社群",
+      "适合各年龄及程度"
+    ],
+    "storyCaption": "泳池训练日"
+  },
+  "en": {
+    "heroTitle": "Swim further",
+    "metaLeft": "Since 1987",
+    "metaMid": "Hong Kong",
+    "metaRight": "Registered club",
+    "heroLine1": "Every lap,",
+    "heroLine2": "together.",
+    "card1Title": "Classes for every level",
+    "card1Text": "From first splashes to race day, there is a lane for you.",
+    "card1Link": "See classes",
+    "card2Value": "68",
+    "card2Label": "Hong Kong age-group records broken by our youth swimmers",
+    "badgeValue": "1987",
+    "badgeLabel": "Year founded",
+    "noteValue": "37",
+    "noteTitle": "A coaching team you can trust",
+    "noteText": "Professional coaches training swimmers at pools across Hong Kong.",
+    "line1a": "Built on",
+    "line1b": "water.",
+    "line2a": "Driven",
+    "line2b": "by people.",
+    "storyEyebrow": "Our story",
+    "storyTitle": "A district club with big ambitions",
+    "storyParagraphs": [
+      "Pacific Swimming Club was founded in 1987 and registered with the Hong Kong Amateur Swimming Association. It was later named one of the first batch of key district swimming clubs.",
+      "Whether you are taking your first strokes or training for the next championship, you will find friendly coaches and a team that cheers on every lap.",
+      "The club takes an active part in the swimming community and has trained many outstanding athletes, earning its place among the best district swimming clubs in Hong Kong."
+    ],
+    "values": [
+      "Professional coaching",
+      "A friendly community",
+      "Every age and level"
+    ],
+    "storyCaption": "Training day at the pool"
+  }
+}
